@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelter Allocation System | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>ShelterCare</h2>
+                <span>Emergency Management</span>
+            </div>
+        </div>
+        <div class="menu-title">MAIN MENU</div>
+        <nav>
+            <a href="#dashboard" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#shelters" class="nav-link">
+                <span>⌂</span> Shelter Management
+            </a>
+            <a href="#people" class="nav-link">
+                <span>♙</span> People Registration
+            </a>
+            <a href="#allocations" class="nav-link">
+                <span>⇄</span> Allocations
+            </a>
+            <a href="#pending" class="nav-link">
+                <span>◷</span> Pending Requests
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="emergency-box">
+                <span class="status-dot"></span>
+                Emergency System
+                <strong>Active</strong>
+            </div>
+            <p>Version 1.0.0</p>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor emergency shelter operations</p>
+            </div>
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+        </header>
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-label">EMERGENCY RESPONSE SYSTEM</span>
+                <h2>Welcome to ShelterCare</h2>
+                <p>Manage shelters and help displaced people find safe accommodation.</p>
+            </div>
+            <div class="banner-icon">⌂</div>
+        </section>
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">⌂</div>
+                <p>Total Shelters</p>
+                <h2 id="totalShelters">0</h2>
+                <span>Registered shelters</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">♙</div>
+                <p>Registered People</p>
+                <h2 id="totalPeople">0</h2>
+                <span>People needing shelter</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">▣</div>
+                <p>Occupied Spaces</p>
+                <h2 id="occupiedSpaces">0</h2>
+                <span>Currently accommodated</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">✓</div>
+                <p>Available Spaces</p>
+                <h2 id="availableSpaces">0</h2>
+                <span>Remaining capacity</span>
+            </div>
+        </section>
+
+        <!-- SHELTER TABLE -->
+        
+<!-- SHELTER MANAGEMENT -->
+<section class="content-card" id="shelters">
+
+    <div class="section-heading">
+        <div>
+            <h2>Shelter Management</h2>
+            <p>Register and manage emergency shelters</p>
+        </div>
+
+        <button id="openShelterModal">+ Add Shelter</button>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Shelter Name</th>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Occupied</th>
+                    <th>Available</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="shelterTable">
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No shelters registered yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- ADD / EDIT SHELTER MODAL -->
+<div class="modal-overlay" id="shelterModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Shelter</h2>
+                <p>Enter shelter information below</p>
+            </div>
+
+            <button type="button" class="close-btn" id="closeShelterModal">×</button>
+        </div>
+
+        <form id="shelterForm">
+
+            <label for="shelterName">Shelter Name</label>
+            <input type="text" id="shelterName"
+                placeholder="Enter shelter name" required>
+
+            <label for="shelterLocation">Location</label>
+            <input type="text" id="shelterLocation"
+                placeholder="Enter shelter location" required>
+
+            <label for="shelterCapacity">Total Capacity</label>
+            <input type="number" id="shelterCapacity"
+                placeholder="Enter maximum capacity"
+                min="1" step="1" required>
+
+            <label>Available Facilities</label>
+
+            <div class="facility-options">
+                <label>
+                    <input type="checkbox" name="facility" value="Medical">
+                    Medical Facility
+                </label>
+
+                <label>
+                    <input type="checkbox" name="facility" value="Wheelchair">
+                    Wheelchair Access
+                </label>
+
+                <label>
+                    <input type="checkbox" name="facility" value="Family">
+                    Family Accommodation
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelShelter">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveShelterBtn">
+                    Save Shelter
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- PEOPLE REGISTRATION MODULE -->
+<section class="content-card" id="people">
+
+    <div class="section-heading">
+        <div>
+            <h2>People Registration</h2>
+            <p>Register displaced individuals and families</p>
+        </div>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <form id="peopleForm" class="people-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="personName">Full Name</label>
+                <input type="text" id="personName"
+                    placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="personPhone">Phone Number</label>
+                <input type="tel" id="personPhone"
+                    placeholder="Enter phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="familySize">Number of Family Members</label>
+                <input type="number" id="familySize"
+                    min="1" max="30" value="1" required>
+            </div>
+
+        </div>
+
+        <div class="requirements-section">
+            <h3>Accommodation Requirements</h3>
+
+            <div class="requirements-grid">
+
+                <label>
+                    <input type="checkbox" name="requirement" value="Medical">
+                    Medical Assistance
+                </label>
+
+                <label>
+                    <input type="checkbox" name="requirement" value="Wheelchair">
+                    Wheelchair Accessibility
+                </label>
+
+                <label>
+                    <input type="checkbox" name="requirement" value="Family">
+                    Family Accommodation
+                </label>
+
+            </div>
+        </div>
+
+        <div class="form-submit">
+            <button type="submit" id="savePersonBtn">
+                Register Person
+            </button>
+            <button type="button" class="cancel-btn"
+                id="cancelPersonEdit" hidden>
+                Cancel Edit
+            </button>
+        </div>
+
+    </form>
+
+    <!-- REGISTERED PEOPLE TABLE -->
+    <div class="section-heading people-table-heading">
+        <div>
+            <h2>Registered People</h2>
+            <p>List of all registered individuals and families</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Family Size</th>
+                    <th>Requirements</th>
+                    <th>Shelter</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="peopleTable">
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No people registered yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+        <!-- BOTTOM SECTIONS -->
+        <section class="bottom-grid">
+
+            <div class="content-card" id="allocations">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Allocations</h2>
+                        <p>Latest shelter assignments</p>
+                    </div>
+                    <button type="button" id="allocateAllBtn">Allocate All Pending</button>
+                </div>
+
+                <div id="recentAllocations" class="empty-state">
+                    <div class="empty-icon">⇄</div>
+                    <p>No allocations available yet.</p>
+                </div>
+            </div>
+
+            <div class="content-card" id="pending">
+                <div class="section-heading">
+                    <div>
+                        <h2>Pending Requests</h2>
+                        <p>People waiting for accommodation</p>
+                    </div>
+                </div>
+
+                <div class="pending-number" id="pendingPeople">0</div>
+                <p class="pending-description">People awaiting shelter allocation</p>
+                <div class="pending-status">Waiting for allocation</div>
+            </div>
+
+        </section>
+
+        <footer>
+            ShelterCare Emergency Management System © 2026
+        </footer>
+
+    </main>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
